@@ -103,7 +103,8 @@ class TicketPricingTest {
     @CsvSource({
         "T18, 30, false, -1",
         "T30, -1, false, 1",
-        "T31, 121, false, 1"
+        "T31, 121, false, 1",
+        "T32, 5, false, 0"
     })
     void finalPriceRejectsInvalidInput(String id, int age, boolean weekend, int groupSize) {
         assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, weekend, groupSize), id);
@@ -121,8 +122,14 @@ class TicketPricingTest {
         "T26, 30, true, 10, 10200",
         "T27, 5, true, 10, 0",
         "T28, 12, true, 10, 5100",
-        "T29, 70, true, 10, 4080"
+        "T29, 70, true, 10, 4080",
+        "T27, 5, true, 10, 0",
+        "T28, 12, true, 10, 5100",
+        "T29, 70, true, 10, 4080",
+        "T33, 65, true, 10, 4080",
+        "T34, 30, true, 11, 10200"
     })
+
     void finalPriceByDayAndGroup(String id, int age, boolean weekend, int groupSize, int expected) {
         assertEquals(expected, tp.finalPrice(age, weekend, groupSize), id);
     }

@@ -95,3 +95,14 @@
 | T29 | `finalPrice(70, true, 10)` | 4080 | E5, F2, F5, B7 | `finalPriceByDayAndGroup` |
 | T30 | `finalPrice(-1, false, 1)` | `IllegalArgumentException` | E1, F1, F4, B1 | `finalPriceRejectsInvalidInput` |
 | T31 | `finalPrice(121, false, 1)` | `IllegalArgumentException` | E6, F1, F4, B5 | `finalPriceRejectsInvalidInput` |
+| T32 | `finalPrice(5, false, 0)` | `IllegalArgumentException` | E2, F1, F3, B6 | `finalPriceRejectsInvalidInput` |
+| T33 | `finalPrice(65, true, 10)` | 4080 | E5, F2, F5, B4, B7 | `finalPriceByDayAndGroup` |
+| T34 | `finalPrice(30, true, 11)` | 10200 | E4, F2, F5, B7 | `finalPriceByDayAndGroup` |
+
+### Кодын review-ээс гарсан нэмэлт тестүүд
+
+PR #1-ийн өөрийн кодын хяналтаар оролтын хүчинтэй байдал, насны тарифын зааг болон үнийн хөнгөлөлтийн хосолсон нөхцөлүүдийг нэмэлтээр шалгах шаардлагатай гэж үзэв.
+
+- **T32** — Үнэгүй тасалбар авах насны хэрэглэгчийн хувьд бүлгийн хэмжээ хүчингүй бол оролтын шалгалт хэвээр үйлчлэхийг баталгаажуулна.
+- **T33** — Ахмадын тариф эхлэх 65 насны зааг дээр амралтын өдрийн нэмэгдэл болон бүлгийн хөнгөлөлт зөв тооцогдохыг шалгана.
+- **T34** — Бүлгийн хэмжээ хөнгөлөлтийн доод хязгаараас давсан үед амралтын өдрийн нэмэгдэлтэй хамт хөнгөлөлт үргэлжлэн үйлчлэхийг шалгана.
